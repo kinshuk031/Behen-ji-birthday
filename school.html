@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise 🎉</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            animation: gradientShift 10s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+            33% { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+            66% { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            animation: float 7s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
+        }
+
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 10;
+            padding: 2rem;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .page h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 12px 35px rgba(0,0,0,0.4);
+            animation: slideIn 1s ease-out forwards;
+            letter-spacing: 1px;
+        }
+
+        .page h2 {
+            font-size: clamp(1.1rem, 3vw, 1.8rem);
+            font-weight: 400;
+            margin-bottom: 3rem;
+            opacity: 0.92;
+            text-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            line-height: 1.5;
+            max-width: 90%;
+            animation: slideIn 1s ease-out 0.2s forwards;
+        }
+
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .emoji-btn {
+            font-size: clamp(3rem, 8vw, 5rem) !important;
+            background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.15));
+            border: 3px solid rgba(255,255,255,0.5);
+            border-radius: 50%;
+            width: 140px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(15px);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.6);
+            animation: floatBtn 3s ease-in-out infinite, slideIn 1s ease-out 0.5s forwards;
+            position: relative;
+            overflow: hidden;
+            margin: 1rem;
+        }
+
+        .emoji-btn:hover {
+            transform: scale(1.05) translateY(-8px);
+            border-color: rgba(255,255,255,0.9);
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+
+        @keyframes floatBtn {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .letter-container {
+            max-width: 850px;
+            max-height: 88vh;
+            width: 95%;
+            height: 88vh;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(30px);
+            border-radius: 25px;
+            border: 2px solid rgba(255,255,255,0.25);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.35);
+            overflow-y: auto;
+            padding: 3rem 2.5rem;
+            animation: slideIn 1s ease-out 0.2s forwards;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.3) transparent;
+        }
+
+        .letter-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .letter-container::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .letter-container::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.4);
+            border-radius: 10px;
+        }
+
+        .letter-title {
+            font-size: 2.8rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48cae4, #ff9a9e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .letter-content {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: white;
+            text-align: left;
+            padding: 2rem;
+            border: 2px dashed rgba(255,255,255,0.4);
+            border-radius: 15px;
+            min-height: 300px;
+        }
+
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 22px;
+            animation: heartFloat 4s infinite linear;
+        }
+
+        @keyframes heartFloat {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-120px) scale(1.1); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .page { padding: 1rem; }
+            .emoji-btn { width: 120px; height: 120px; font-size: 3.5rem !important; }
+            .letter-container { height: 90vh; padding: 2rem 1.5rem; }
+            .letter-content { font-size: 1.2rem; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="hearts" id="hearts"></div>
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+        <h1>Hlo jiiii!</h1>
+        <h2>There is a surprise for you ✨</h2>
+        <div class="emoji-btn" onclick="goToPage2()">🎁</div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+        <h1>🥳 HAPPY BIRTHDAYYYYY Riddhimaaaaaaaaaaaaaaaaaaa!</h1>
+        <h2>Kya tumhe lagta hai bas ye hi hoga? Aabhi ek surprise hai! 😍</h2>
+        <div class="emoji-btn" onclick="goToPage3()">📝</div>
+    </div>
+
+    <!-- PAGE 3 - FINAL LETTER -->
+    <div class="page" id="page3">
+        <div class="letter-container">
+            <h1 class="letter-title">💌 Ahemm ye hai Special Letter 💌</h1>
+            <div class="letter-content" id="letterContent">
+                <!-- ADD YOUR BIG LETTER HERE -->
+                Dear Behena,<br>
+                     "Manona kisika kehena kyoki you are my precious gehena and mereko tumse happy birthdayyy hai kehena". So happy birthday my Kohinooor behena May mahadev ji bless you with all the happiness, success and the things you need. Now get ready kyoki aab apki 15vi b'day ki khushi me mai kuch meethe bool bolne jaa raha hu to now, Sabse pehele for your kind info you are the best sister, daughter kyoki you are, aab aab aab Thankyouuuuuu so much for understanding me, Thankyou for always being with me, Thankyou for making my day and mood amazing, Thankyou for being the teacher for me kyoki har cheez ka solution hai bhai tumhare paas and sabse bada Thankyouuuuuuuuuuuuuuuuuuuuu for coming in my life like har cheez simpel bana diya hai bhai tumne like dhanyawaaad meri hekdi nikalne ka, mujhe ek aacha ladka banane ka and mujhe pata noi mai tumhare like ek perfect bhai hu ya noi par mai pura try karta hu ki ek aacha sa bhai banu kyoki you are my best behena ji in the universe aaisi behen ho like mai to bhagwan se kahu ki ye unique piece mujhe hi mile cahe ye piece kitta bhi aacha hai lekin ye mujhe hi mile (piece yani you) har time aur mujhe katai intrust noi hai meri is behen ko kisi ke sath bhi share karne me and bhai thank youuuuuuu for caring about me jab bhi kuch hota hai like kaise pata chal jata hai bhai tumhe and the only person jo keheta hai kya hua and the only person jie mai batata hu are yk ek waaar pata noi kuch to hua tha like mujhe us din bohot kuch hua tha to i was crying and ekdam tumhara msg aaya i was like ise kaise pata chalta hai bhai matlab us din to kya hi batau and bhai vo school se aake tumhare sath pure din ki gup shup karna and moje karna matlab 😭💖 aur aur kabhi bhi koi baat chupana noi aur na kisi baat se darna kyoki tumhara bhai hamesha tumhare sath hai cahe mai kahi bhi hu i am always available for you and at last thank you for being tha best behena, friend, teacher and the himanshi mam wali aunty iykyk🗿. <br> At last once again best wishes for today because it's your day enjoy it with full energy kisi ki nazar na lage tumhe Happpy wala Happy birthday my cutest sister😊 and Good morning ji🗿.<br><br> Your dear Bhaiya ji🗿,<br>Kinshuk Agarwal🗿.     </div>
+        </div>
+    </div>
+
+    <script>
+        function goToPage2() {
+            document.getElementById('page1').classList.remove('active');
+            setTimeout(() => document.getElementById('page2').classList.add('active'), 450);
+            createHearts();
+        }
+
+        function goToPage3() {
+            document.getElementById('page2').classList.remove('active');
+            setTimeout(() => document.getElementById('page3').classList.add('active'), 450);
+            createHearts();
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 70; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 7 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 5) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            container.innerHTML = '';
+            const hearts = ['💖', '💕', '💗', '❤️', '💝'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    container.appendChild(heart);
+                    setTimeout(() => heart.remove(), 4500);
+                }, i * 100);
+            }
+        }
+
+        window.addEventListener('load', () => {
+            createParticles();
+            createHearts();
+        });
+    </script>
+</body>
+</html>
